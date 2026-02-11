@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱的表白 - 只为你</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        love: {
+                            pink: '#FF6B8B',
+                            red: '#FF4757',
+                            rose: '#FF3742',
+                            purple: '#A55EEA',
+                            blue: '#3742FA'
+                        }
+                    },
+                    fontFamily: {
+                        romantic: ['Segoe UI', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .heart-beat {
+                animation: heartbeat 1.5s ease-in-out infinite;
+            }
+            .float-animation {
+                animation: float 3s ease-in-out infinite;
+            }
+            .timeline-item {
+                position: relative;
+            }
+            .timeline-item::before {
+                content: '';
+                position: absolute;
+                left: -25px;
+                top: 0;
+                height: 100%;
+                width: 2px;
+                background-color: #FF6B8B;
+            }
+            .timeline-item::after {
+                content: '';
+                position: absolute;
+                left: -31px;
+                top: 20px;
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background-color: #FF4757;
+                border: 2px solid white;
+            }
+            .timeline-item:first-child::before {
+                top: 20px;
+                height: calc(100% - 20px);
+            }
+            @keyframes heartbeat {
+                0% {
+                    transform: scale(1);
+                }
+                14% {
+                    transform: scale(1.3);
+                }
+                28% {
+                    transform: scale(1);
+                }
+                42% {
+                    transform: scale(1.3);
+                }
+                70% {
+                    transform: scale(1);
+                }
+            }
+            @keyframes float {
+                0% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-10px);
+                }
+                100% {
+                    transform: translateY(0px);
+                }
+            }
+        }
+    </style>
+</head>
+<body class="font-romantic bg-gradient-to-br from-love-pink/10 to-love-purple/10 min-h-screen">
+    <!-- 背景音乐 -->
+    <audio id="bgm" loop>
+        <source src="assets/audio/love-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 bg-blur shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-love-red flex items-center">
+                <i class="fa fa-heart heart-beat mr-2"></i>
+                <span>爱的表白</span>
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#hero" class="text-gray-700 hover:text-love-pink transition-colors">首页</a>
+                <a href="#story" class="text-gray-700 hover:text-love-pink transition-colors">我们的故事</a>
+                <a href="#gallery" class="text-gray-700 hover:text-love-pink transition-colors">回忆画廊</a>
+                <a href="#confession" class="text-gray-700 hover:text-love-pink transition-colors">表白时刻</a>
+            </div>
+            <button id="music-toggle" class="text-2xl">
+                <i class="fa fa-music text-love-pink"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 - 表白文案展示区 -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <!-- 背景爱心效果 -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-4 h-4 bg-love-pink/30 rounded-full heart-beat"></div>
+            <div class="absolute top-40 right-20 w-6 h-6 bg-love-red/20 rounded-full heart-beat" style="animation-delay: 0.5s;"></div>
+            <div class="absolute bottom-40 left-1/4 w-3 h-3 bg-love-purple/30 rounded-full heart-beat" style="animation-delay: 1s;"></div>
+            <div class="absolute bottom-20 right-1/3 w-5 h-5 bg-love-blue/20 rounded-full heart-beat" style="animation-delay: 1.5s;"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-bold mb-6 bg-gradient-to-r from-love-red to-love-pink text-gradient text-shadow">
+                亲爱的，我爱你
+            </h1>
+            <p class="text-[clamp(1rem,3vw,1.5rem)] mb-8 text-gray-700 max-w-3xl mx-auto">
+                从见到你的第一眼起，我的心就被你深深吸引。你的笑容像阳光一样温暖，你的声音像天籁一样动听。
+                每一次和你在一起的时光，都是我最珍贵的回忆。今天，我想对你说...
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#story" class="bg-love-pink hover:bg-love-red text-white font-medium py-3 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg">
+                    我们的故事
+                </a>
+                <a href="#confession" class="bg-love-purple hover:bg-love-blue text-white font-medium py-3 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg">
+                    表白时刻
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 情感故事时间线 -->
+    <section id="story" class="py-20 bg-white/50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-center mb-16 bg-gradient-to-r from-love-pink to-love-purple text-gradient">
+                我们的故事
+            </h2>
+            <div class="max-w-3xl mx-auto pl-10">
+                <div class="timeline-item mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-md transform transition-transform hover:scale-105">
+                        <h3 class="text-xl font-bold text-love-red mb-2">第一次相遇</h3>
+                        <p class="text-gray-600 mb-2">那是一个阳光明媚的下午，我在咖啡店第一次见到了你。你坐在窗边，手里拿着一本书，阳光洒在你的脸上，那一刻，我仿佛看到了天使。</p>
+                        <p class="text-sm text-gray-500">2023年3月15日</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-md transform transition-transform hover:scale-105">
+                        <h3 class="text-xl font-bold text-love-pink mb-2">第一次约会</h3>
+                        <p class="text-gray-600 mb-2">我们一起去了电影院，看了一场浪漫的电影。在回家的路上，我们聊了很多，发现彼此有很多共同的兴趣爱好。那一天，我知道我已经爱上了你。</p>
+                        <p class="text-sm text-gray-500">2023年4月2日</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-md transform transition-transform hover:scale-105">
+                        <h3 class="text-xl font-bold text-love-purple mb-2">第一次旅行</h3>
+                        <p class="text-gray-600 mb-2">我们一起去了海边，看了美丽的日出日落。在沙滩上，我们写下了彼此的名字，希望我们的爱情像大海一样深邃而永恒。</p>
+                        <p class="text-sm text-gray-500">2023年6月18日</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="bg-white p-6 rounded-xl shadow-md transform transition-transform hover:scale-105">
+                        <h3 class="text-xl font-bold text-love-blue mb-2">今天</h3>
+                        <p class="text-gray-600 mb-2">今天，我想对你说，我希望我们的故事能够继续下去，直到永远。我愿意陪你走过人生的每一个阶段，分享每一个快乐和悲伤的时刻。</p>
+                        <p class="text-sm text-gray-500">永远的今天</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 照片/视频展示画廊 -->
+    <section id="gallery" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-center mb-16 bg-gradient-to-r from-love-red to-love-pink text-gradient">
+                回忆画廊
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 照片项 -->
+                <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=romantic%20couple%20in%20cafe%2C%20soft%20lighting%2C%20warm%20colors%2C%20high%20quality&image_size=portrait_4_3" alt="第一次相遇" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                        <div class="p-4 text-white">
+                            <h3 class="text-xl font-bold">第一次相遇</h3>
+                            <p class="text-sm">咖啡店的美好时光</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=couple%20watching%20movie%20in%20theater%2C%20romantic%20atmosphere%2C%20dim%20lighting%2C%20high%20quality&image_size=portrait_4_3" alt="第一次约会" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                        <div class="p-4 text-white">
+                            <h3 class="text-xl font-bold">第一次约会</h3>
+                            <p class="text-sm">电影院的浪漫时刻</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=couple%20on%20beach%20at%20sunset%2C%20holding%20hands%2C%20romantic%20scene%2C%20high%20quality&image_size=portrait_4_3" alt="第一次旅行" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                        <div class="p-4 text-white">
+                            <h3 class="text-xl font-bold">第一次旅行</h3>
+                            <p class="text-sm">海边的日落</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=couple%20hiking%20in%20mountains%2C%20happy%20moment%2C%20natural%20beauty%2C%20high%20quality&image_size=portrait_4_3" alt="一起爬山" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                        <div class="p-4 text-white">
+                            <h3 class="text-xl font-bold">一起爬山</h3>
+                            <p class="text-sm">征服高峰的喜悦</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=couple%20celebrating%20birthday%2C%20cake%2C%20candles%2C%20joyful%20moment%2C%20high%20quality&image_size=portrait_4_3" alt="生日庆祝" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                        <div class="p-4 text-white">
+                            <h3 class="text-xl font-bold">生日庆祝</h3>
+                            <p class="text-sm">温馨的生日派对</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=couple%20in%20winter%20park%2C%20snow%2C%20warm%20clothes%2C%20romantic%20scene%2C%20high%20quality&image_size=portrait_4_3" alt="冬日漫步" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                        <div class="p-4 text-white">
+                            <h3 class="text-xl font-bold">冬日漫步</h3>
+                            <p class="text-sm">雪中的浪漫</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 表白时刻 - 互动式表白按钮或表单 -->
+    <section id="confession" class="py-20 bg-gradient-to-br from-love-pink/20 to-love-purple/20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-center mb-16 bg-gradient-to-r from-love-purple to-love-blue text-gradient">
+                表白时刻
+            </h2>
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <div class="text-center mb-8">
+                    <div class="inline-block p-3 bg-love-pink/20 rounded-full mb-4">
+                        <i class="fa fa-heart text-4xl text-love-red heart-beat"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">亲爱的，你愿意和我在一起吗？</h3>
+                    <p class="text-gray-600">我会用我的一生去爱你、呵护你、保护你</p>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+                    <button id="yes-btn" class="bg-love-pink hover:bg-love-red text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg">
+                        我愿意
+                    </button>
+                    <button id="no-btn" class="bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-3 px-8 rounded-full transition-all">
+                        再考虑一下
+                    </button>
+                </div>
+                <div class="mt-8">
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">想说的话</h4>
+                    <textarea id="message" rows="4" class="w-full p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-love-pink" placeholder="在这里输入你想对我说的话..."></textarea>
+                    <button id="send-message" class="mt-4 bg-love-purple hover:bg-love-blue text-white font-bold py-2 px-6 rounded-full transition-all transform hover:scale-105">
+                        发送消息
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-6">
+                <a href="#" class="text-2xl font-bold flex items-center justify-center">
+                    <i class="fa fa-heart heart-beat mr-2 text-love-pink"></i>
+                    <span>爱的表白</span>
+                </a>
+            </div>
+            <p class="mb-4">愿我们的爱情像恒星一样永恒</p>
+            <div class="flex justify-center space-x-4">
+                <a href="#" class="text-white hover:text-love-pink transition-colors">
+                    <i class="fa fa-weixin text-2xl"></i>
+                </a>
+                <a href="#" class="text-white hover:text-love-pink transition-colors">
+                    <i class="fa fa-weibo text-2xl"></i>
+                </a>
+                <a href="#" class="text-white hover:text-love-pink transition-colors">
+                    <i class="fa fa-instagram text-2xl"></i>
+                </a>
+            </div>
+            <p class="mt-8 text-gray-400 text-sm">&copy; 2026 爱的表白. 永远爱你.</p>
+        </div>
+    </footer>
+
+    <!-- 成功表白弹窗 -->
+    <div id="success-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 transform transition-all">
+            <div class="text-center">
+                <div class="inline-block p-4 bg-love-pink/20 rounded-full mb-6">
+                    <i class="fa fa-heart text-5xl text-love-red heart-beat"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">太好了！</h3>
+                <p class="text-gray-600 mb-6">我会永远爱你，珍惜你，和你一起创造更多美好的回忆。</p>
+                <button id="close-modal" class="bg-love-pink hover:bg-love-red text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105">
+                    我爱你
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
